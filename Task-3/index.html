@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offline Currency Converter</title>
+  <style>
+    body {
+      background: #0f1724; color: white; font-family: Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;
+    }
+    .box {
+      background: #16213e; padding: 20px; border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.1); width: 350px; text-align: center;
+    }
+    input, select, button {
+      width: 90%; padding: 8px; margin: 8px 0; border-radius: 6px; border: none;
+    }
+    button {
+      background: #7c5cff; color: white; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #6243e0; }
+    h2 { color: #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Offline Currency Converter</h2>
+    <input type="number" id="amount" placeholder="Enter amount" value="1"><br>
+    <select id="fromCurr">
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="INR" selected>INR</option>
+      <option value="JPY">JPY</option>
+    </select><br>
+    <select id="toCurr">
+      <option value="USD" selected>USD</option>
+      <option value="EUR">EUR</option>
+      <option value="INR">INR</option>
+      <option value="JPY">JPY</option>
+    </select><br>
+    <button onclick="convert()">Convert</button>
+    <p id="result">Result: —</p>
+  </div>
+
+  <script>
+    const rates = { "USD":1, "EUR":0.92, "INR":83.5, "JPY":156.2 };
+
+    function convert() {
+      let amt = parseFloat(document.getElementById("amount").value);
+      let from = document.getElementById("fromCurr").value;
+      let to = document.getElementById("toCurr").value;
+
+      if(isNaN(amt)) { alert("Enter valid amount"); return; }
+
+      let usdValue = amt / rates[from];
+      let result = usdValue * rates[to];
+      document.getElementById("result").innerText = `Result: ${result.toFixed(2)} ${to}`;
+    }
+  </script>
+</body>
+</html>
